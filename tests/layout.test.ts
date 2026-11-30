@@ -91,6 +91,15 @@ describe('menu mobile', () => {
 });
 
 describe('nom du style', () => {
+  it('écrit Jutsu Eskrima 術エスクリマ (Eskrima en katakana), jamais 柔術 (jūjutsu)', () => {
+    const html = readDistHtml('/');
+    expect(html).toContain('<span lang="ja">術エスクリマ</span>');
+    for (const page of ['/', '/dojo', '/planning', '/tarifs', '/contact', '/actualites']) {
+      expect(readDistHtml(page), page).not.toContain('柔術');
+    }
+  });
+
+
   it('n’écrit jamais « Jujutsu »', () => {
     for (const page of ['/', '/dojo', '/planning', '/tarifs', '/contact']) {
       expect(readDistHtml(page)).not.toContain('Jujutsu');
