@@ -22,6 +22,8 @@ const pageTitle = `${title} — ${club.nom}`;
 // build.format 'file' donne /tarifs.html : l'URL publique servie est /tarifs.
 const canonicalURL = new URL(Astro.url.pathname.replace(/\.html$/, ''), Astro.site);
 const ogImageURL = new URL(url('/logo.png'), Astro.site);
+// Une actualité se partage avec sa photo ; les autres pages avec le logo.
+const partageImageURL = article?.image ? new URL(url(article.image), Astro.site) : ogImageURL;
 const siteURL = new URL(url('/'), Astro.site);
 const clubId = `${siteURL}#club`;
 
@@ -68,7 +70,7 @@ const articleLd = article && {
   '@type': 'NewsArticle',
   headline: title,
   datePublished: article.publication.toISOString().slice(0, 10),
-  image: article.image ? new URL(url(article.image), Astro.site) : ogImageURL,
+  image: partageImageURL,
   mainEntityOfPage: canonicalURL,
   author: { '@id': clubId },
   publisher: { '@id': clubId },
@@ -94,10 +96,10 @@ const jsonLd = {
     <meta property="og:description" content={description} />
     <meta property="og:type" content={article ? 'article' : 'website'} />
     <meta property="og:url" content={canonicalURL} />
-    <meta property="og:image" content={ogImageURL} />
+    <meta property="og:image" content={partageImageURL} />
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:site_name" content={club.nom} />
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content={article?.image ? 'summary_large_image' : 'summary'} />
     <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
     <title>{pageTitle}</title>
   </head>

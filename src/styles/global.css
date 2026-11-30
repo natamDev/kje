@@ -420,6 +420,40 @@ footer .affiliation img {
   mix-blend-mode: multiply;
 }
 
+footer .partenaires {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 2rem;
+  padding: 0 0 2rem;
+  font-size: 0.85rem;
+  color: var(--color-text-soft);
+}
+
+footer .partenaires p {
+  margin: 0;
+}
+
+footer .partenaires ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem 2.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+footer .partenaires img {
+  display: block;
+  width: auto;
+  height: 52px;
+  max-width: 180px;
+  object-fit: contain;
+}
+
 footer .osu {
   font-family: var(--font-serif);
   font-weight: 800;

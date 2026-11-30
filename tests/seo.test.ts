@@ -125,4 +125,32 @@ describe('image de partage', () => {
     const html = readDistHtml('/');
     expect(html).toContain('<meta property="og:image" content="https://kyokushin-jutsu-eskrima-aubagne.fr/logo.png"');
   });
+
+  it('partage une actualité avec sa photo, en grand format', () => {
+    const html = readDistHtml('/actualites/2026-10-18-stage-krav-maga');
+    expect(html).toContain('<meta property="og:image" content="https://kyokushin-jutsu-eskrima-aubagne.fr/images/actualite/20261018/krav-4.jpg"');
+    expect(html).toContain('<meta name="twitter:card" content="summary_large_image"');
+  });
+});
+
+describe('descriptions des actualités', () => {
+  const description = (html: string) => html.match(/<meta name="description" content="([^"]*)"/)![1];
+  const actus = ['/actualites/2026-10-18-stage-krav-maga', '/actualites/2026-11-15-stage-body-karate'];
+
+  it('donne à chaque stage une description propre, avec karaté et Aubagne, de 110 à 160 caractères', () => {
+    for (const page of actus) {
+      const d = description(readDistHtml(page));
+      expect(d, page).not.toMatch(/^Actualité du club de karaté d’Aubagne :/);
+      expect(d, page).toMatch(/karaté/i);
+      expect(d, page).toMatch(/Aubagne/);
+      const longueur = d.replace(/&#39;|&amp;/g, 'x').length;
+      expect(longueur, page).toBeGreaterThanOrEqual(110);
+      expect(longueur, page).toBeLessThanOrEqual(160);
+    }
+  });
+
+  it('garde la description par défaut pour une actualité sans description', () => {
+    const html = readDistHtml('/actualites/2026-09-05-forum-des-associations');
+    expect(description(html)).toMatch(/^Actualité du club de karaté d’Aubagne :/);
+  });
 });

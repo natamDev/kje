@@ -3,6 +3,13 @@ import { url } from '../lib/url';
 import { club } from '../data/club';
 
 const currentYear = new Date().getFullYear();
+
+// Collectivités qui soutiennent le club. Dimensions = viewBox des SVG (ratio conservé).
+const partenaires = [
+  { nom: 'Ville d’Aubagne', logo: '/partenaires/ville-aubagne.svg', largeur: 600, hauteur: 170 },
+  { nom: 'Département des Bouches-du-Rhône', logo: '/partenaires/departement-13.svg', largeur: 666, hauteur: 176 },
+  { nom: 'Région Sud Provence-Alpes-Côte d’Azur', logo: '/partenaires/region-sud.svg', largeur: 376, hauteur: 207 },
+];
 ---
 <footer>
   <div class="footer-inner">
@@ -15,5 +22,13 @@ const currentYear = new Date().getFullYear();
       <span>Club affilié FFK</span>
     </div>
     <span class="osu" lang="ja">押忍</span>
+  </div>
+  <div class="partenaires">
+    <p>Avec le soutien de</p>
+    <ul>
+      {partenaires.map((p) => (
+        <li><img src={url(p.logo)} alt={p.nom} width={p.largeur} height={p.hauteur} loading="lazy" /></li>
+      ))}
+    </ul>
   </div>
 </footer>

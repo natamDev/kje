@@ -34,10 +34,12 @@ describe("page d'accueil", () => {
     expect(html).toContain('href="/planning"');
   });
 
-  it("affiche les dernières actualités", () => {
+  it("affiche les trois dernières actualités", () => {
     const html = readDistHtml('/');
+    expect(html).toContain('Stage de Body Karaté à Auriol');
+    expect(html).toContain('Premier stage départemental de Krav-Maga Self-Défense');
     expect(html).toContain('Remise des ceintures');
-    expect(html).toContain('Forum des associations sportives');
+    expect(html).not.toContain('Forum des associations sportives');
   });
 
   it("intègre la vidéo de présentation du dojo (sans cookies) avec son crédit", () => {

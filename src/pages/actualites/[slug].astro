@@ -13,11 +13,11 @@ export async function getStaticPaths() {
 
 const { actu } = Astro.props;
 const { Content } = await render(actu);
-const { title, date, medias = [], video } = actu.data;
+const { title, date, medias = [], video, lienPublication } = actu.data;
 ---
 <BaseLayout
   title={title}
-  description={`Actualité du club de karaté d’Aubagne : ${title}.`}
+  description={actu.data.description ?? `Actualité du club de karaté d’Aubagne : ${title}.`}
   article={{ publication: date, image: actu.data.coverImage ?? medias[0] }}
 >
   <article class="actu">
@@ -39,6 +39,14 @@ const { title, date, medias = [], video } = actu.data;
           </a>
         ))}
       </div>
+    )}
+
+    {lienPublication && (
+      <p>
+        <a class="lien-souligne" href={lienPublication} target="_blank" rel="noopener">
+          Voir la publication d’origine sur Facebook
+        </a>
+      </p>
     )}
 
     <p><a class="lien-souligne" href={url('/actualites')}>Toutes les actualités</a></p>

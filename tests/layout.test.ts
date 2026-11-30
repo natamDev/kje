@@ -51,6 +51,14 @@ describe('pied de page', () => {
     expect(html).toContain('Club affilié FFK');
   });
 
+  it('affiche les logos de la Ville d’Aubagne, du Département et de la Région', () => {
+    const html = readDistHtml('/');
+    const footer = html.slice(html.indexOf('<footer>'));
+    expect(footer).toMatch(/<img[^>]*src="\/partenaires\/ville-aubagne\.svg"[^>]*alt="Ville d’Aubagne"/);
+    expect(footer).toMatch(/<img[^>]*src="\/partenaires\/departement-13\.svg"[^>]*alt="Département des Bouches-du-Rhône"/);
+    expect(footer).toMatch(/<img[^>]*src="\/partenaires\/region-sud\.svg"[^>]*alt="Région Sud Provence-Alpes-Côte d’Azur"/);
+  });
+
   it('affiche le nom légal et un lien vers les mentions légales', () => {
     const html = readDistHtml('/');
     expect(html).toMatch(/<footer>[\s\S]*Kyokushin Jutsu Escrima Aubagnais[\s\S]*<\/footer>/);
