@@ -135,9 +135,9 @@ describe('image de partage', () => {
 
 describe('descriptions des actualités', () => {
   const description = (html: string) => html.match(/<meta name="description" content="([^"]*)"/)![1];
-  const actus = ['/actualites/2026-10-18-stage-krav-maga', '/actualites/2026-11-15-stage-body-karate'];
+  const actus = ['/actualites/2026-10-18-stage-krav-maga', '/actualites/2026-11-15-stage-body-karate', '/actualites/2026-12-17-fete-de-noel'];
 
-  it('donne à chaque stage une description propre, avec karaté et Aubagne, de 110 à 160 caractères', () => {
+  it('donne à chaque actualité récente une description propre, avec karaté et Aubagne, de 110 à 160 caractères', () => {
     for (const page of actus) {
       const d = description(readDistHtml(page));
       expect(d, page).not.toMatch(/^Actualité du club de karaté d’Aubagne :/);

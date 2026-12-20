@@ -36,9 +36,10 @@ describe("page d'accueil", () => {
 
   it("affiche les trois dernières actualités", () => {
     const html = readDistHtml('/');
+    expect(html).toContain('Fête de Noël au dojo');
     expect(html).toContain('Stage de Body Karaté à Auriol');
     expect(html).toContain('Premier stage départemental de Krav-Maga Self-Défense');
-    expect(html).toContain('Remise des ceintures');
+    expect(html).not.toContain('Remise des ceintures');
     expect(html).not.toContain('Forum des associations sportives');
   });
 
